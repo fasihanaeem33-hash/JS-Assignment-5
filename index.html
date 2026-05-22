@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript Higher Order Functions & Objects</title>
+  <script src="app.js"></script>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      padding:20px;
+      line-height:1.7;
+    }
+
+    h1{
+      text-align:center;
+      background:#222;
+      color:white;
+      padding:15px;
+      border-radius:10px;
+    }
+
+    .section{
+      background:white;
+      padding:20px;
+      margin-top:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      color:#007bff;
+      border-bottom:2px solid #007bff;
+      padding-bottom:5px;
+    }
+
+    h3{
+      color:#444;
+      margin-top:20px;
+    }
+
+    pre{
+      background:#222;
+      color:#0f0;
+      padding:10px;
+      border-radius:5px;
+      overflow-x:auto;
+    }
+
+    .output{
+      background:#eee;
+      padding:10px;
+      border-left:5px solid #28a745;
+      margin-top:10px;
+      white-space:pre-line;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript Higher Order Functions & Objects</h1>
+
+
+<!-- Higher Order Functions -->
+
+<div class="section">
+  <h2>Higher Order Functions</h2>
+
+  <h3>What is Higher Order Function?</h3>
+  <p>A function that takes another function as parameter OR returns a function.</p>
+
+  <h3>map() Example</h3>
+
+  <pre>
+let numbers = [1,2,3,4];
+
+let doubled = numbers.map(num => num * 2);
+
+console.log(doubled);
+  </pre>
+
+  <div class="output" id="mapOutput"></div>
+
+  <h3>filter() Example</h3>
+
+  <pre>
+let nums = [1,2,3,4,5,6];
+
+let even = nums.filter(num => num % 2 === 0);
+
+console.log(even);
+  </pre>
+
+  <div class="output" id="filterOutput"></div>
+
+  <h3>forEach() Example</h3>
+
+  <pre>
+let fruits = ["Apple","Banana","Mango"];
+
+fruits.forEach(fruit => {
+  console.log(fruit);
+});
+  </pre>
+
+  <div class="output" id="foreachOutput"></div>
+
+  <h3>find() Example</h3>
+
+  <pre>
+let arr = [10,20,30,40];
+
+let result = arr.find(num => num > 25);
+
+console.log(result);
+  </pre>
+
+  <div class="output" id="findOutput"></div>
+
+  <h3>reduce() Example</h3>
+
+  <pre>
+let values = [1,2,3,4];
+
+let sum = values.reduce((total,num) => total + num,0);
+
+console.log(sum);
+  </pre>
+
+  <div class="output" id="reduceOutput"></div>
+
+  <h3>findLastIndex() Example</h3>
+
+  <pre>
+let data = [1,2,3,2,4,2];
+
+let index = data.findLastIndex(num => num === 2);
+
+console.log(index);
+  </pre>
+
+  <div class="output" id="lastIndexOutput"></div>
+
+</div>
+
+
+<!-- Objects -->
+
+<div class="section">
+
+  <h2>Objects</h2>
+
+  <pre>
+let student = {
+  name: "Ali",
+  age: 20,
+  city: "Karachi"
+};
+
+console.log(student);
+  </pre>
+
+  <div class="output" id="objectOutput"></div>
+
+  <h3>Access Object Properties</h3>
+
+  <pre>
+console.log(student.name);
+
+console.log(student["age"]);
+  </pre>
+
+  <div class="output" id="accessOutput"></div>
+
+  <h3>Add New Property</h3>
+
+  <pre>
+student.email = "ali@gmail.com";
+
+console.log(student);
+  </pre>
+
+  <div class="output" id="addPropertyOutput"></div>
+
+  <h3>Delete Property</h3>
+
+  <pre>
+delete student.city;
+
+console.log(student);
+  </pre>
+
+  <div class="output" id="deleteOutput"></div>
+
+  <h3>Object Function Example</h3>
+
+  <pre>
+let user = {
+  name: "Ahmed",
+  greet: function(){
+    return "Hello " + this.name;
+  }
+};
+
+console.log(user.greet());
+  </pre>
+
+  <div class="output" id="functionOutput"></div>
+
+  <h3>Object Keys & Values</h3>
+
+  <pre>
+Object.keys(student);
+
+Object.values(student);
+  </pre>
+
+  <div class="output" id="keysValuesOutput"></div>
+
+</div>
+
+
+<!-- Nested Objects -->
+
+<div class="section">
+
+  <h2>Nested Objects</h2>
+
+  <pre>
+let person = {
+  name: "Sara",
+  address: {
+    city: "Lahore",
+    country: "Pakistan"
+  }
+};
+
+console.log(person.address.city);
+  </pre>
+
+  <div class="output" id="nestedOutput"></div>
+
+</div>
+
+
+<!-- Array of Objects -->
+
+<div class="section">
+
+  <h2>Array of Objects</h2>
+
+  <pre>
+let students = [
+  {name:"Ali", marks:80},
+  {name:"Ahmed", marks:60},
+  {name:"Sara", marks:90}
+];
+  </pre>
+
+  <h3>Print Names</h3>
+
+  <div class="output" id="namesOutput"></div>
+
+  <h3>Passed Students</h3>
+
+  <div class="output" id="passedOutput"></div>
+
+  <h3>Uppercase Names using map()</h3>
+
+  <div class="output" id="upperOutput"></div>
+
+  <h3>Highest Marks Student</h3>
+
+  <div class="output" id="highestOutput"></div>
+
+  <h3>Total Marks using reduce()</h3>
+
+  <div class="output" id="totalOutput"></div>
+
+</div>
+
+
+<script>
+
+// ================= map =================
+
+let numbers = [1,2,3,4];
+
+let doubled = numbers.map(num => num * 2);
+
+document.getElementById("mapOutput").innerHTML =
+"Original: " + numbers + "\nDoubled: " + doubled;
+
+
+// ================= filter =================
+
+let nums = [1,2,3,4,5,6];
+
+let even = nums.filter(num => num % 2 === 0);
+
+document.getElementById("filterOutput").innerHTML =
+"Even Numbers: " + even;
+
+
+// ================= forEach =================
+
+let fruits = ["Apple","Banana","Mango"];
+
+let fruitText = "";
+
+fruits.forEach(fruit => {
+  fruitText += fruit + "\n";
+});
+
+document.getElementById("foreachOutput").innerHTML = fruitText;
+
+
+// ================= find =================
+
+let arr = [10,20,30,40];
+
+let found = arr.find(num => num > 25);
+
+document.getElementById("findOutput").innerHTML =
+"First Number Greater Than 25: " + found;
+
+
+// ================= reduce =================
+
+let values = [1,2,3,4];
+
+let sum = values.reduce((total,num) => total + num,0);
+
+document.getElementById("reduceOutput").innerHTML =
+"Sum: " + sum;
+
+
+// ================= findLastIndex =================
+
+let data = [1,2,3,2,4,2];
+
+let index = data.findLastIndex(num => num === 2);
+
+document.getElementById("lastIndexOutput").innerHTML =
+"Last Index of 2: " + index;
+
+
+// ================= Objects =================
+
+let student = {
+  name: "Ali",
+  age: 20,
+  city: "Karachi"
+};
+
+document.getElementById("objectOutput").innerHTML =
+JSON.stringify(student, null, 2);
+
+
+// ================= Access Properties =================
+
+document.getElementById("accessOutput").innerHTML =
+student.name + "\n" + student["age"];
+
+
+
+// ================= Add Property =================
+
+student.email = "ali@gmail.com";
+
+document.getElementById("addPropertyOutput").innerHTML =
+JSON.stringify(student, null, 2);
+
+
+// ================= Delete Property =================
+
+delete student.city;
+
+document.getElementById("deleteOutput").innerHTML =
+JSON.stringify(student, null, 2);
+
+
+// ================= Object Function =================
+
+let user = {
+  name: "Ahmed",
+  greet: function(){
+    return "Hello " + this.name;
+  }
+};
+
+document.getElementById("functionOutput").innerHTML =
+user.greet();
+
+
+// ================= Keys & Values =================
+
+document.getElementById("keysValuesOutput").innerHTML =
+"Keys: " + Object.keys(student) +
+"\nValues: " + Object.values(student);
+
+
+// ================= Nested Objects =================
+
+let person = {
+  name: "Sara",
+  address: {
+    city: "Lahore",
+    country: "Pakistan"
+  }
+};
+
+document.getElementById("nestedOutput").innerHTML =
+person.address.city;
+
+
+// ================= Array of Objects =================
+
+let students = [
+  {name:"Ali", marks:80},
+  {name:"Ahmed", marks:60},
+  {name:"Sara", marks:90}
+];
+
+
+// Print Names
+
+let names = "";
+
+students.forEach(student => {
+  names += student.name + "\n";
+});
+
+document.getElementById("namesOutput").innerHTML = names;
+
+
+// Passed Students
+
+let passed = students.filter(student => student.marks >= 70);
+
+document.getElementById("passedOutput").innerHTML =
+JSON.stringify(passed, null, 2);
+
+
+// Uppercase Names
+
+let upper = students.map(student => student.name.toUpperCase());
+
+document.getElementById("upperOutput").innerHTML =
+upper.join("\n");
+
+
+// Highest Marks
+
+let topStudent = students.reduce((top, student) => {
+  return student.marks > top.marks ? student : top;
+});
+
+document.getElementById("highestOutput").innerHTML =
+JSON.stringify(topStudent, null, 2);
+
+
+// Total Marks
+
+let total = students.reduce((sum, student) => {
+  return sum + student.marks;
+},0);
+
+document.getElementById("totalOutput").innerHTML =
+"Total Marks: " + total;
+
+</script>
+
+</body>
+</html>
+```
